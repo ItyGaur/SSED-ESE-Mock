@@ -3,6 +3,8 @@ Run the commands from the project root in Bash. Use Docker Compose, jq, curl, SS
 
 ## Verification results
 
+[View screenshots of TaskFlow, the server health checks and all six verification runs](docs/screenshots/README.md)
+
 These results come from separate runs of the supplied `verify.sh` on 17 December 2026. The scripts below describe a replay using Minikube. The recorded runs used Kind inside a dedicated Ubuntu VM for Labs 4 and 5 and the same VM's Compose stack for Lab 6.
 
 | Lab | Checks passed | Points | Observation |
