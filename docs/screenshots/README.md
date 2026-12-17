@@ -1,32 +1,32 @@
-# TaskFlow screenshots
+# Localhost frontend and lab screenshots
 
 **17 December 2026** · [Lab guide](../../LAB_GUIDE.md) · [Server checks](#server-checks) · [Lab results](#lab-results)
 
-## Live application
+## CampusHub frontend
 
-These browser captures show the URLs used on the lab machine. Each address is local to that environment.
+The current frontend at `http://localhost:8080/` is CampusHub from the separate MSE-2 project. The six ESE verification runs below used TaskFlow.
 
-### Frontend on localhost
+![CampusHub on localhost port 8080 showing Hack Night, Career Fair and Robotics Demo Day](campushub-frontend.jpg)
 
-Nginx serves the React login page at `http://localhost/`.
+## TaskFlow ESE deployment
 
-![TaskFlow login page at localhost](localhost-frontend.jpg)
+The [original TaskFlow frontend capture](localhost-frontend.jpg), backend response and VM screenshot were taken while the ESE deployment was running.
 
 ### Backend health
 
-Nginx forwards `http://localhost/health` to the API on the internal Docker network. The API reports `ok` for the service, PostgreSQL and Redis. Port 3000 stays private.
+Nginx forwarded `http://localhost/health` to the TaskFlow API on the internal Docker network. The API reported `ok` for the service, PostgreSQL and Redis. Port 3000 stayed private.
 
 ![API health response with all three status fields set to ok](localhost-health.jpg)
 
 ### Ubuntu VM
 
-The second deployment serves TaskFlow at `http://192.168.56.187/` on the private VirtualBox network.
+The second deployment served TaskFlow at `http://192.168.56.187/` on the private VirtualBox network.
 
 ![TaskFlow login page served by the Ubuntu VM](vm-frontend.jpg)
 
 ## Server checks
 
-This screenshot shows a formatted capture of the Docker, Nginx and HTTP checks collected alongside the browser screenshots. Both health requests returned HTTP 200.
+This screenshot shows a formatted capture of the Docker, Nginx and HTTP checks collected alongside the TaskFlow browser screenshots. Both health requests returned HTTP 200.
 
 ![Compose status, Nginx configuration test, API startup and HTTP responses](server.png)
 
